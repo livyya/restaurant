@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="zh-TW">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Guulak | 當代韓式料理</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&amp;family=Noto+Serif+TC:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#858383",
+                        "secondary-container": "#da3335",
+                        "surface-dim": "#dbdad7",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#410004",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#e5e2e1",
+                        "on-secondary-container": "#fffbff",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "surface-container-low": "#f4f3f1",
+                        "surface-variant": "#e3e2e0",
+                        "on-primary-fixed-variant": "#474746",
+                        "tertiary-container": "#cca730",
+                        "on-surface": "#1a1c1a",
+                        "surface-bright": "#faf9f6",
+                        "primary-container": "#1c1b1b",
+                        "surface-container-high": "#e9e8e5",
+                        "on-surface-variant": "#444748",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "surface-container-highest": "#e3e2e0",
+                        "outline-variant": "#c4c7c7",
+                        "secondary": "#b61620",
+                        "inverse-primary": "#c8c6c5",
+                        "on-primary": "#ffffff",
+                        "primary": "#000000",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#1a1c1a",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#ffdad6",
+                        "tertiary-fixed": "#ffe088",
+                        "tertiary": "#735c00",
+                        "inverse-surface": "#2f312f",
+                        "inverse-on-surface": "#f2f1ee",
+                        "secondary-fixed-dim": "#ffb3ad",
+                        "surface-container": "#efeeeb",
+                        "error": "#ba1a1a",
+                        "outline": "#747878",
+                        "on-secondary-fixed-variant": "#930012",
+                        "on-tertiary-container": "#4f3e00",
+                        "background": "#faf9f6",
+                        "surface-tint": "#5f5e5e",
+                        "error-container": "#ffdad6",
+                        "surface": "#faf9f6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin": "32px",
+                        "stack-lg": "64px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "stack-md": "32px",
+                        "unit": "8px",
+                        "stack-sm": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Noto Serif TC", "serif"],
+                        "label-sm": ["Epilogue", "sans-serif"],
+                        "display-xl": ["Epilogue", "Noto Serif TC", "serif"],
+                        "headline-md": ["Epilogue", "Noto Serif TC", "serif"],
+                        "body-lg": ["Noto Serif TC", "serif"],
+                        "headline-lg": ["Epilogue", "Noto Serif TC", "serif"]
+                    },
+                    "fontSize": {
+                        "body-md": ["1rem", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-sm": ["0.875rem", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-xl": ["4.5rem", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["1.75rem", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-lg": ["1.125rem", { "lineHeight": "1.7", "fontWeight": "400" }],
+                        "headline-lg": ["2.5rem", { "lineHeight": "1.2", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        img {
+            /* 讓照片更清晰、色彩更飽滿 (高清化處理) */
+            image-rendering: -webkit-optimize-contrast;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+            filter: contrast(1.05) saturate(1.05);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        h1,
+        h2,
+        h3 {
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background selection:bg-tertiary-fixed selection:text-on-tertiary-fixed">
+    <!-- TopNavBar -->
+    <nav class="fixed top-0 w-full z-50 bg-stone-50/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto font-['Epilogue'] tracking-tight">
+            <a class="text-2xl font-bold tracking-widest text-neutral-900 uppercase" href="#" style="">Guulak</a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a class="nav-link relative text-neutral-500 hover:text-neutral-900 transition-all duration-300 py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-tertiary-container after:scale-x-0 hover:after:scale-x-100 after:origin-center after:transition-transform after:duration-300"
+                    href="#story" style="">品牌故事</a>
+                <a class="nav-link relative text-neutral-500 hover:text-neutral-900 transition-all duration-300 py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-tertiary-container after:scale-x-0 hover:after:scale-x-100 after:origin-center after:transition-transform after:duration-300"
+                    href="#menu" style="">精選菜單</a>
+                <a class="nav-link relative text-neutral-500 hover:text-neutral-900 transition-all duration-300 py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-tertiary-container after:scale-x-0 hover:after:scale-x-100 after:origin-center after:transition-transform after:duration-300"
+                    href="#gallery" style="">影像藝廊</a>
+                <a class="nav-link relative text-neutral-500 hover:text-neutral-900 transition-all duration-300 py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-tertiary-container after:scale-x-0 hover:after:scale-x-100 after:origin-center after:transition-transform after:duration-300"
+                    href="#reservation" style="">線上預約</a>
+                <a class="nav-link relative text-neutral-500 hover:text-neutral-900 transition-all duration-300 py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-tertiary-container after:scale-x-0 hover:after:scale-x-100 after:origin-center after:transition-transform after:duration-300"
+                    href="#location" style="">餐廳位置</a>
+            </div>
+            <a href="#reservation"
+                class="bg-primary text-on-primary px-6 py-2 text-label-sm font-label-sm uppercase tracking-widest hover:bg-neutral-800 transition-all duration-300 active:scale-95 inline-block text-center"
+                style="">
+                預約訂位
+            </a>
+        </div>
+    </nav>
+    <main>
+        <!-- Hero Section -->
+        <section class="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img class="w-full h-full object-cover brightness-50"
+                    data-alt="Cinematic wide shot of a minimalist Korean fine dining table setting with dark ceramics and soft ambient golden lighting"
+                    src="https://lh3.googleusercontent.com/aida/ADBb0uim_ixWZ5SKPlcoPESQ32IU9eIPO4aB83po1Z3xFQJ7CvdwTLliS1xv4AOzaGS7GlH9f6LObGze6O1mnz12VSarfi7bPnXVhBAiUXa77rYUksKrXXLNc8tS8aEiNmgwF75Nz7o5C_PzsBGqrRWn9-tJqE5i1ePbbWumrnmjBTQOd5-RRMh_yoKAlABuG-EzqDRiAJxibPGNRJwspZ3EbxXxxi47aUthS5bq5CXoQM9HjiDRH-RD-myJBa6eHbaZ4d69I0TWT7J96w"
+                    style="" />
+            </div>
+            <div class="relative z-10 text-center px-6 max-w-4xl">
+                <span class="text-tertiary-fixed font-label-sm text-label-sm uppercase tracking-[0.3em] mb-4 block"
+                    style="">傳承與重塑</span>
+                <h1 class="text-white font-display-xl text-display-xl mb-8" style="">精緻韓式美食藝術</h1>
+                <p class="text-stone-300 font-body-lg text-body-lg max-w-2xl mx-auto mb-10 leading-relaxed" style="">
+                    一場穿梭首爾心靈的感官之旅。在這裡，古老的發酵技術與當代烹飪藝術完美交織。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a class="bg-tertiary-container text-on-tertiary-container px-10 py-4 font-label-sm text-label-sm uppercase tracking-widest transition-all hover:brightness-110"
+                        href="#menu" style="">探索菜單</a>
+                    <a class="border border-white/30 text-white backdrop-blur-sm px-10 py-4 font-label-sm text-label-sm uppercase tracking-widest transition-all hover:bg-white/10"
+                        href="#story" style="">經營理念</a>
+                </div>
+            </div>
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+                <span class="material-symbols-outlined text-white text-3xl" style="">expand_more</span>
+            </div>
+        </section>
+        <!-- Our Story Section -->
+        <section class="py-stack-lg px-6 bg-surface" id="story">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="aspect-[4/5] relative z-10">
+                        <img class="w-full h-full object-cover"
+                            data-alt="A chef carefully arranging micro-greens on a contemporary Korean dish with precision and artistic focus"
+                            src="https://lh3.googleusercontent.com/aida/ADBb0ujxjo6XnJsi63UeA6tN6vzWTVLSGySH3m2SMjYLhOBctZypf3I8E0s67ebzyFmT0XQ4ajIOPEMRU6YAN2epUPU5rIzMiaRCFtPA-tEeXKE8LXEAwUknoy4sT3dz9_LTj9IpOeZ2LtAnCNz7Tz75CSikcZlnpBH-9RH5OlqQCafl9XUdIxX6cxUU-X1ctyJFcu_lVoXhWnrg8QQYMdetIidVGgYv_VpNaXOVWIpA5l7KEQLZ-UO2Zlu2mVgjf2rzgyy_frOM_myeOA"
+                            style="" />
+                    </div>
+                    <div class="absolute -bottom-8 -right-8 w-64 h-64 bg-surface-container-high -z-0"></div>
+                </div>
+                <div>
+                    <h2 class="font-headline-lg text-headline-lg text-primary mb-8 leading-tight" style="">
+                        編織極致的<br /><span class="text-secondary italic" style="">和諧境界</span></h2>
+                    <div class="space-y-6 text-on-surface-variant font-body-md text-body-md">
+                        <p class="" style="">
+                            Guulak 的誕生源於一個願景：在朝鮮時代的傳統廚房與現代首爾的律動之間搭建一座橋樑。我們的名字體現了對「深根」與「新芽」的共同承諾。
+                        </p>
+                        <p class="" style="">
+                            我們相信，高級餐飲不僅僅是食物，更是一場冥想體驗。每一道菜都是由五種基本味覺與五種傳統色彩構成的平衡生態系統，旨在同時滋養身體與靈魂。
+                        </p>
+                        <div class="pt-8 border-t border-outline-variant">
+                            <p class="font-body-lg italic text-primary" style="">「每一粒米中見精確，每一口酒中見激情。」</p>
+                            <p class="mt-4 font-label-sm text-label-sm text-secondary uppercase tracking-widest"
+                                style="">— 行政主廚 朴珉序 (Min-seo Park)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Menu Highlights (Bento Grid Style) -->
+        <section class="py-stack-lg px-6 bg-surface-container-low" id="menu">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="font-headline-lg text-headline-lg text-primary mb-4" style="">秋季典藏系列</h2>
+                    <p class="text-on-surface-variant font-body-md max-w-xl mx-auto" style="">
+                        由我們的廚藝團隊精心策劃，反映四季更迭在味蕾上的細膩變化。</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+                    <!-- Item 1 - Left Column Main -->
+                    <div class="md:col-span-8 group relative overflow-hidden bg-white aspect-[16/10]">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            data-alt="Premium Wagyu Beef Galbi-Jjim with slow-braised chestnuts and organic root vegetables in a dark stone bowl"
+                            src="https://lh3.googleusercontent.com/aida/ADBb0ujDROQ8yoAFB67bu3h_07zWU0SZOb0aqkpgIwNnCqy_Ej3F7gyjlDfsC7VlFGs15e_El6zM95KCmFAo08J4RHkZXSuubiE6RMTGcUsQ6yynSbtSbY4RHELVUOfRogMh7lfxKGa0S9_uwYhMS4DJy9pQD1aIBuJzRIBkdoxgNJl4bCqH_XMUOacDPlYpQmLp_Q7CS0csV7FlxBYEX_f0nOWYvFeXzOMrD8rBVXbZJswcoBwdi8ePH7Qq11rO5WdcXkJeB7-Whz47"
+                            style="" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-90">
+                        </div>
+                        <div class="absolute bottom-0 left-0 p-8 text-white w-full flex justify-between items-end">
+                            <div>
+                                <span
+                                    class="bg-secondary px-3 py-1 text-[10px] uppercase tracking-widest mb-3 inline-block"
+                                    style="">主打推薦</span>
+                                <h3 class="font-headline-md text-headline-md mb-2" style="">宮廷石鍋拌飯</h3>
+                                <p class="font-body-md opacity-80 max-w-md" style="">源自韓國的拌飯，配上道地的韓國紅醬，佐以米飯、蔬菜和肉類。</p>
+                            </div>
+                            <span class="font-body-lg text-tertiary-fixed text-2xl" style="">$68</span>
+                        </div>
+                    </div>
+                    <!-- Item 2 - Right Column Top -->
+                    <div class="md:col-span-4 group relative overflow-hidden bg-white aspect-[4/5] md:aspect-auto">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            data-alt="Traditional Bibimbap in a premium brass bowl featuring multi-colored vegetables and a perfectly poached egg yolk"
+                            src="https://lh3.googleusercontent.com/aida/ADBb0ugwxQl2KNd-tglLkaSbC8dj5qVexZ0y75LHnFC-_Ewua4dMDDFJVZfNxbKDxtlrknOXKrzjKM45LWtjrsXjiU86JILWuhgHBgoDxCoJJVlW-QnbT90xrQKPU9YUBkSM-bThBonuBIX941UFF4r4xxDxD7nOHItGvrtC3ef9_2cxE5IR-p31d7O7yTWv0zEVq1nqS5Gscb6bq1SvfiYCQBKDS2H1rFlW1kw-VDSxF07HsY09r61IEx9pwZoVhFEW1zD6mEmGv0sXfQ"
+                            style="" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-90">
+                        </div>
+                        <div class="absolute bottom-0 left-0 p-8 text-white w-full">
+                            <h3 class="font-headline-md text-headline-md mb-2" style="">經典全州石鍋拌飯</h3>
+                            <p class="font-body-md opacity-80 mb-4" style="">這道菜以糯米飯的形式呈現，配上特製醬汁和各種配料。</p>
+                            <span class="font-body-lg text-tertiary-fixed text-xl" style="">$32</span>
+                        </div>
+                    </div>
+                    <!-- Item 3 - Bottom Left -->
+                    <div class="md:col-span-4 group relative overflow-hidden bg-white aspect-[4/5]">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            data-alt="Korean spicy chicken rice with fried egg in a traditional brass pan"
+                            src="https://lh3.googleusercontent.com/aida/ADBb0ujFdGNNtCgBpbRJEHloE6JbyfQuVJN0S31BYNwECHrZRBHyfnYbKwtzRlaMByTxv1GnjTozg3t1Jc35pjrUSSLU1Dnda49cGUEXT2TfyFRe5sunxFVt3kWv6hBknewJJitiksUcA7m2J8jMQCtqYkWK1mFZ5WBOnJ2JByH8uA5u-V_rCGPR8Wtxtgw3hoIE1K-36FZOyGIxYiyML9YT1MgKUovgHU8aLpf3DGm_BrXmZfD4yzljhRQfyi3mfltqsaIgTqEhwxvhuw"
+                            style="" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-90">
+                        </div>
+                        <div class="absolute bottom-0 left-0 p-8 text-white w-full">
+                            <h3 class="font-headline-md text-headline-md mb-2" style="">熱狗蛋黃醬</h3>
+                            <p class="font-body-md opacity-80 mb-4">外層裹上金黃酥脆的麵衣，淋上濃郁交織的雙色起司醬與美乃滋，每一口都是鹹甜適中的道地韓式街頭美味。</p>
+                            <span class="font-body-lg text-tertiary-fixed text-xl" style="">$28</span>
+                        </div>
+                    </div>
+                    <!-- Item 4 - Bottom Right Large -->
+                    <div class="md:col-span-8 group relative overflow-hidden bg-white aspect-[16/10]">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            data-alt="Artisanal Korean dessert featuring black sesame ice cream, fermented rice cake, and delicate gold flakes"
+                            src="https://lh3.googleusercontent.com/aida/ADBb0ugwOA17tb2KNfOZdqsGgryVGeHKGuOOlL32uXa285BzUlpgsrIvf-knSwECPYsYUNXfyxK0f0dBAJGJNSZWmFSapaxFGip167csyd8G7ossR50hM0-9fHqlbperfaXqfhw0xbjB78kqswIk8TD8HPLQt_HrUFpOczJZaBIeRPLhd3-thSPuUhUW5o5zHdMkHlsM9RUS_iGwlxTRj5-ltf9OBuO3sYdg02jS75hU1Leu8spXayG2dpYnOdFVRTCaKH2xeiv4A5x6Aw"
+                            style="" />
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-90">
+                        </div>
+                        <div class="absolute bottom-0 left-0 p-8 text-white w-full flex justify-between items-end">
+                            <div>
+                                <h3 class="font-headline-md text-headline-md mb-2" style="">調味洋芋片</h3>
+                                <p class="font-body-md opacity-80 max-w-sm" style="">薯片佐以您選擇的調味料</p>
+                            </div>
+                            <span class="font-body-lg text-tertiary-fixed text-2xl" style="">$18</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Gallery Section (Balanced Experience) -->
+        <section class="py-stack-lg px-6" id="gallery">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex justify-between items-end mb-12">
+                    <div>
+                        <span class="text-secondary font-label-sm text-label-sm uppercase tracking-widest mb-2 block"
+                            style="">環境氛圍</span>
+                        <h2 class="font-headline-lg text-headline-lg text-primary" style="">Guulak 的感官體驗</h2>
+                    </div>
+                    <a class="hidden md:block font-label-sm text-label-sm border-b border-primary pb-1 text-primary hover:text-secondary transition-colors uppercase tracking-widest"
+                        href="#" style="">追蹤我們 @guulak_dining</a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                    <!-- Column 1: Small Vertical stack -->
+                    <div class="md:col-span-3 flex flex-col gap-4">
+                        <div class="gallery-item overflow-hidden aspect-square cursor-pointer">
+                            <img class="w-full h-full object-cover transition-transform duration-500"
+                                data-alt="Shaved ice dessert (Bingsu) with strawberry base"
+                                src="https://lh3.googleusercontent.com/aida/ADBb0uiT4bl7PRV1Oca4Umrpr6biTgtqQaDFzNdIVK_bjaq5l3AZmZNUn0lUijieT_8dojlgA_FudEzkv6vGUPQTS70wQOzU2yl8lJgdg9nySpLkgjdtUy7T0TQxnywvWGY7rH9SejxiD_SQ4wsswrCozd5vg9lpHfVyzKT9PJdUTMOYty8N7eLNasPJETtt8pexkK7POwH08Yoxd2aH-q-USfk2Iit-rYs8I0koD46PP8S_8FDFVBHoC5Kq5uy9vHEG24usLAY0uLue"
+                                style="" />
+                        </div>
+                        <div class="gallery-item overflow-hidden aspect-square cursor-pointer">
+                            <img class="w-full h-full object-cover transition-transform duration-500"
+                                data-alt="Sophisticated Korean cocktail"
+                                src="https://lh3.googleusercontent.com/aida/ADBb0uh0pDNYbzodEU6PnDAwMXSejrfhePFUmmFCUf65_-HLzyQjeZSd8uPR6T0AEQOR8-QI7ULdLd5MxjD6CP6OHcWmfnV0Ba6RZzHdpJZd-JZ20OcpXM0Sos5TUhyp_UJ0c-ZOH3q-X3O_lm7WR6GfP9hQqgaF_5NENHddYll2wPNbeKyU9o4Lg0l6kjLfKdsmMLCdSk-QTbc6YWEHKDwVH1yF2kDRAhDobf3SYvU0DstUvcL_lhJ1h397CK0gpftvC-duVTuiFpkadw"
+                                style="" />
+                        </div>
+                    </div>
+                    <!-- Column 2: Large Centerpiece -->
+                    <div class="md:col-span-6 gallery-item overflow-hidden aspect-square md:aspect-auto cursor-pointer">
+                        <img class="w-full h-full object-cover transition-transform duration-500"
+                            data-alt="Close-up of vibrant Kimchi"
+                            src="https://lh3.googleusercontent.com/aida/ADBb0uj1atIMYrWxrZyqz0JyDxZTa0HEHXiLpxa0skzEO3cuLDBQcKtzNlyd3V7W7AcQsrJPqhreXorZhxo7A5GfOxxBIksDbm9yKl4a6QsjS3fdXc_eOeVQOa2c7fEPgnpDDFE39FrkEv1uynXQYLdeJ18EXZ1dqY9CgJPx_Eqkt8p9B8ejFJNvhZCu0kKmJMyWbJIWo3UwsChEDsceXeqpCdonfo6bE53Q-Lt9wFSX6iCyyv7ueIFRWvy38Xsx1SFyCAnNZk8JoB5L"
+                            style="" />
+                    </div>
+                    <!-- Column 3: Mixed Right stack -->
+                    <div class="md:col-span-3 flex flex-col gap-4">
+                        <div class="gallery-item overflow-hidden aspect-[4/3] md:aspect-square cursor-pointer">
+                            <img class="w-full h-full object-cover transition-transform duration-500"
+                                data-alt="Shaved ice dessert (Bingsu) with strawberry base"
+                                src="https://lh3.googleusercontent.com/aida/ADBb0uiT4bl7PRV1Oca4Umrpr6biTgtqQaDFzNdIVK_bjaq5l3AZmZNUn0lUijieT_8dojlgA_FudEzkv6vGUPQTS70wQOzU2yl8lJgdg9nySpLkgjdtUy7T0TQxnywvWGY7rH9SejxiD_SQ4wsswrCozd5vg9lpHfVyzKT9PJdUTMOYty8N7eLNasPJETtt8pexkK7POwH08Yoxd2aH-q-USfk2Iit-rYs8I0koD46PP8S_8FDFVBHoC5Kq5uy9vHEG24usLAY0uLue"
+                                style="" />
+                        </div>
+                        <div class="gallery-item overflow-hidden aspect-[4/3] md:aspect-square cursor-pointer">
+                            <img class="w-full h-full object-cover transition-transform duration-500"
+                                data-alt="Traditional Korean roof tiles"
+                                src="https://lh3.googleusercontent.com/aida/ADBb0uh0pDNYbzodEU6PnDAwMXSejrfhePFUmmFCUf65_-HLzyQjeZSd8uPR6T0AEQOR8-QI7ULdLd5MxjD6CP6OHcWmfnV0Ba6RZzHdpJZd-JZ20OcpXM0Sos5TUhyp_UJ0c-ZOH3q-X3O_lm7WR6GfP9hQqgaF_5NENHddYll2wPNbeKyU9o4Lg0l6kjLfKdsmMLCdSk-QTbc6YWEHKDwVH1yF2kDRAhDobf3SYvU0DstUvcL_lhJ1h397CK0gpftvC-duVTuiFpkadw"
+                                style="" />
+                        </div>
+                    </div>
+                    <!-- Bottom full width balanced row (Desktop) -->
+                    <div class="hidden md:block md:col-span-12">
+                        <div class="gallery-item overflow-hidden aspect-[21/9] cursor-pointer">
+                            <img class="w-full h-full object-cover transition-transform duration-500"
+                                data-alt="Private dining alcove"
+                                src="https://lh3.googleusercontent.com/aida/ADBb0ugpxUlmMEDtFwsTltzx6QXkjV1McoyWShUJVyHm8oWJaRxSeLLfuDLwBKSJdIaRjvWFSPY5Z9DL7c92h0UbZjYx0bW5V5Dg4la0y0Cg4pZQOMWYPlpI0XpX87KOxEPOrVIji3b_xvAmrZKKDVvE9BdKmaPamUvP0TXTSpAUm-GYM9ahJbzDArEed5CXVxkfqxdMx-toC5e2-y8g2GDGO1GOHF9oraKCDpB_n2Gc6ARNkkGYwRyd4XF-fkFKQ05ziUtz_3A--Lty"
+                                style="" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Reservation Section -->
+        <section class="py-stack-lg px-6 bg-surface-container-low" id="reservation">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <span class="text-secondary font-label-sm text-label-sm uppercase tracking-widest mb-2 block"
+                        style="">線上預約</span>
+                    <h2 class="font-headline-lg text-headline-lg text-primary" style="">預訂您的專屬饗宴</h2>
+                    <p class="text-on-surface-variant font-body-md mt-4" style="">請填寫以下資訊，我們的服務人員將盡快與您聯繫確認。</p>
+                </div>
+                <form class="space-y-6 bg-white p-8 md:p-12 shadow-sm border border-outline-variant/30">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block font-label-sm text-label-sm text-on-surface mb-2" style="">姓名 *</label>
+                            <input
+                                class="w-full bg-surface border border-outline-variant/50 p-3 focus:outline-none focus:border-primary transition-colors text-body-md text-on-surface"
+                                required="" type="text" />
+                        </div>
+                        <div>
+                            <label class="block font-label-sm text-label-sm text-on-surface mb-2" style="">聯絡電話
+                                *</label>
+                            <input
+                                class="w-full bg-surface border border-outline-variant/50 p-3 focus:outline-none focus:border-primary transition-colors text-body-md text-on-surface"
+                                required="" type="tel" />
+                        </div>
+                        <div>
+                            <label class="block font-label-sm text-label-sm text-on-surface mb-2" style="">預約日期
+                                *</label>
+                            <input
+                                class="w-full bg-surface border border-outline-variant/50 p-3 focus:outline-none focus:border-primary transition-colors text-body-md text-on-surface"
+                                required="" type="date" />
+                        </div>
+                        <div>
+                            <label class="block font-label-sm text-label-sm text-on-surface mb-2" style="">預約時間
+                                *</label>
+                            <select
+                                class="w-full bg-surface border border-outline-variant/50 p-3 focus:outline-none focus:border-primary transition-colors text-body-md text-on-surface"
+                                required="">
+                                <option value="">請選擇時間</option>
+                                <option value="17:30">17:30</option>
+                                <option value="18:00">18:00</option>
+                                <option value="18:30">18:30</option>
+                                <option value="19:00">19:00</option>
+                                <option value="19:30">19:30</option>
+                                <option value="20:00">20:00</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-label-sm text-label-sm text-on-surface mb-2" style="">用餐人數
+                                *</label>
+                            <select
+                                class="w-full bg-surface border border-outline-variant/50 p-3 focus:outline-none focus:border-primary transition-colors text-body-md text-on-surface"
+                                required="">
+                                <option value="">請選擇人數</option>
+                                <option value="1">1 人</option>
+                                <option value="2">2 人</option>
+                                <option value="3">3 人</option>
+                                <option value="4">4 人</option>
+                                <option value="5">5 人</option>
+                                <option value="6+">6 人以上</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-label-sm text-label-sm text-on-surface mb-2" style="">電子郵件</label>
+                            <input
+                                class="w-full bg-surface border border-outline-variant/50 p-3 focus:outline-none focus:border-primary transition-colors text-body-md text-on-surface"
+                                type="email" />
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block font-label-sm text-label-sm text-on-surface mb-2" style="">特殊需求與備註</label>
+                        <textarea
+                            class="w-full bg-surface border border-outline-variant/50 p-3 focus:outline-none focus:border-primary transition-colors text-body-md text-on-surface"
+                            placeholder="例如：過敏原、慶祝活動等..." rows="4"></textarea>
+                    </div>
+                    <div class="pt-4 text-center">
+                        <button
+                            class="bg-primary text-on-primary px-12 py-4 font-label-sm text-label-sm uppercase tracking-widest hover:bg-neutral-800 transition-all duration-300 active:scale-95 w-full md:w-auto"
+                            type="submit" style="">
+                            確認預約
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+        <!-- Location & Contact -->
+        <section class="py-stack-lg bg-primary-container text-white overflow-hidden" id="location">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid md:grid-cols-5 gap-16 items-start">
+                    <div class="md:col-span-2">
+                        <h2 class="font-headline-lg text-headline-lg mb-8" style="">造訪 Guulak</h2>
+                        <div class="space-y-10">
+                            <div>
+                                <h4 class="font-label-sm text-label-sm text-tertiary-fixed uppercase tracking-widest mb-3"
+                                    style="">地址</h4>
+                                <p class="font-body-md text-stone-400" style="">Benua Melayu Darat, Kec. Pontianak
+                                    Sel.<br />Kota Pontianak, Kalimantan Barat 78243, Indonesia</p>
+                            </div>
+                            <div>
+                                <h4 class="font-label-sm text-label-sm text-tertiary-fixed uppercase tracking-widest mb-3"
+                                    style="">預約訂位</h4>
+                                <p class="font-body-md text-stone-400" style="">+62 (561)
+                                    555-0123<br />reservations@guulak.com</p>
+                            </div>
+                            <div>
+                                <h4 class="font-label-sm text-label-sm text-tertiary-fixed uppercase tracking-widest mb-3"
+                                    style="">營業時間</h4>
+                                <div class="grid grid-cols-2 gap-4 font-body-md text-stone-400">
+                                    <span class="" style="">週二 – 週四</span>
+                                    <span class="" style="">17:30 – 22:00</span>
+                                    <span class="" style="">週五 – 週六</span>
+                                    <span class="" style="">17:00 – 23:30</span>
+                                    <span class="" style="">週日</span>
+                                    <span class="" style="">12:00 – 21:00</span>
+                                    <span class="" style="">週一</span>
+                                    <span class="italic opacity-60" style="">公休</span>
+                                </div>
+                            </div>
+                            <div class="pt-6" id="contact">
+                                <button
+                                    class="w-full py-4 border border-tertiary-fixed text-tertiary-fixed font-label-sm uppercase tracking-widest hover:bg-tertiary-fixed hover:text-on-tertiary-fixed transition-colors"
+                                    style="">
+                                    送出詢問
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-3 h-[500px] relative">
+                        <div class="absolute inset-0 grayscale contrast-125 opacity-40">
+                            <img class="w-full h-full object-cover"
+                                data-alt="A stylized, dark-themed overhead map view of an urban city center with glowing gold streets"
+                                data-location="Pontianak"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrz5Ol7lcGYnO3aZCxIfWgS2FINIU3xXi8hmLaJCU3Vio6S0YkOEfRV39X0U2Bf6QW8PknaPWSRI83XTSybyu1wkfV7nx1w3zEBjGuFJlggZOBMCkdp_KUkzxOMjnpVnPz_NwHb2_aqEudtuiqbxY6tFWsZ5EknxY8KpqcJ9eHKxgrZ-a54pqDz3n76xZV_JSjR6HwgtDKcgTcb_pWIZXKpYYV8rxTLF7bKXVwVKqnnx5sXmpYAG4dMQdFl91thr3z9ME0Ij22apE"
+                                style="" />
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="bg-black/80 backdrop-blur-sm p-6 border border-white/10 text-center">
+                                <span class="material-symbols-outlined text-4xl text-secondary mb-2"
+                                    style="">location_on</span>
+                                <p class="font-label-sm text-xs uppercase tracking-widest" style="">座落於城市的核心地帶</p>
+                                <a class="mt-4 inline-block text-tertiary-fixed underline underline-offset-4 text-sm"
+                                    href="https://share.google/hFOKdMx000dplEwGF" style="" target="_blank">在 Google
+                                    地圖中開啟</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-neutral-900 w-full py-12 px-6 border-t border-neutral-800">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="space-y-6">
+                <span class="text-xl font-bold text-stone-50 tracking-widest uppercase block" style="">Guulak</span>
+                <p class="text-neutral-400 font-body-md text-sm leading-relaxed max-w-xs" style="">
+                    在 Pontianak 的中心，透過現代廚藝匠心重新定義韓式傳統。
+                </p>
+            </div>
+            <div class="flex flex-col space-y-4">
+                <span class="text-stone-50 font-label-sm text-label-sm uppercase tracking-widest mb-2"
+                    style="">快速連結</span>
+                <a class="text-neutral-400 hover:text-stone-50 transition-colors font-['Epilogue'] text-sm hover:underline decoration-tertiary-container underline-offset-4"
+                    href="#" style="">隱私權政策</a>
+                <a class="text-neutral-400 hover:text-stone-50 transition-colors font-['Epilogue'] text-sm hover:underline decoration-tertiary-container underline-offset-4"
+                    href="#" style="">服務條款</a>
+                <a class="text-neutral-400 hover:text-stone-50 transition-colors font-['Epilogue'] text-sm hover:underline decoration-tertiary-container underline-offset-4"
+                    href="#" style="">媒體專區</a>
+                <a class="text-neutral-400 hover:text-stone-50 transition-colors font-['Epilogue'] text-sm hover:underline decoration-tertiary-container underline-offset-4"
+                    href="#" style="">職缺招募</a>
+            </div>
+            <div class="flex flex-col space-y-4">
+                <span class="text-stone-50 font-label-sm text-label-sm uppercase tracking-widest mb-2"
+                    style="">社交媒體</span>
+                <div class="flex space-x-6">
+                    <a class="text-neutral-400 hover:text-stone-50 transition-colors" href="#" style="">
+                        <span class="material-symbols-outlined" style="">brand_awareness</span>
+                    </a>
+                    <a class="text-neutral-400 hover:text-stone-50 transition-colors" href="#" style="">
+                        <span class="material-symbols-outlined" style="">camera</span>
+                    </a>
+                    <a class="text-neutral-400 hover:text-stone-50 transition-colors" href="#" style="">
+                        <span class="material-symbols-outlined" style="">share</span>
+                    </a>
+                </div>
+                <div class="mt-8 pt-8 border-t border-neutral-800">
+                    <p class="text-neutral-500 font-['Epilogue'] text-xs uppercase tracking-tighter" style="">
+                        © 2024 Guulak Korean Dining. 版權所有。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            // We use pseudo-element scaling and text-shadow to prevent layout shifts
+            const activeClasses = ['text-neutral-900', 'after:scale-x-100', '[text-shadow:0_0_0.75px_currentColor]'];
+            const inactiveClasses = ['text-neutral-500'];
+
+            function onScroll() {
+                let current = '';
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (window.scrollY >= sectionTop - 150) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    const href = link.getAttribute('href');
+                    if (href === `#${current}`) {
+                        link.classList.remove(...inactiveClasses);
+                        link.classList.add(...activeClasses);
+                    } else {
+                        link.classList.remove(...activeClasses);
+                        link.classList.add(...inactiveClasses);
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', onScroll);
+            onScroll();
+        });
+    </script>
+</body>
+
+</html>
